@@ -1,0 +1,3 @@
+source_system,timestamp_format,raw_rows
+app,"YYYY-MM-DD HH:MM:SS (naive, IST)",238025
+legacy_pos,YYYY-MM-DDTHH:MM:SSZ (explicit UTC),102224

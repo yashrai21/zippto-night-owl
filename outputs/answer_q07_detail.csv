@@ -1,0 +1,5 @@
+worst_rank,city,night_orders,store_nights,orders_per_store_night,night_aov,net_revenue_per_order,rider_cost_per_order,packaging_per_order,store_cost_per_order,cm_per_night_order,night_contribution_total
+1,Hyderabad,5061,224,22.6,478.21,114.65,58.0,7.0,101.8,-52.14,-263896.17
+2,Gurugram,5239,224,23.4,471.39,112.68,58.0,7.0,98.34,-50.65,-265379.95
+3,Mumbai,8973,224,40.1,472.94,113.01,58.0,7.0,57.42,-9.41,-84421.58
+4,Bengaluru,10070,224,45.0,477.32,114.39,58.0,7.0,51.16,-1.77,-17815.72

@@ -1,0 +1,7 @@
+step,rows_remaining,rows_changed,rule
+0. Raw order rows (orders.csv),340249,0,Untouched source file
+1. Remove duplicate order rows (Q10),336547,-3702,Keep 1 row per order_id (prefer native-IST copy); groups verified identical after normalisation. Includes 17 duplicated test rows
+2. Exclude test orders,335647,-900,is_test = True (also order_id 'T…' / customer C_TEST_QA; all three markers agree)
+"3. Set aside refund rows (status REFUNDED, id '<order>-R')",325642,-10005,Not orders: linked to parent order_id as refund_amount
+4. Exclude cancelled orders,316981,-8661,Only delivered orders are analysed
+"5. Delivered, cleaned orders (Q1)",316981,0,fct_orders

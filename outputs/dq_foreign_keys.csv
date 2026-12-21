@@ -1,0 +1,7 @@
+relationship,orphan_rows
+orders.customer_id -> customers,0
+orders.store_id -> stores,0
+orders.rider_id -> riders,0
+customers -> experiment_assignment,0
+order city = store city (after cleaning),0
+night order at non-night-enabled store,0

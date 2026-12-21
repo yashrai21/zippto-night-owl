@@ -1,0 +1,4 @@
+status,dup_group_size,order_ids,rows_in_groups,rows_removed,removed_cross_system,removed_same_system
+CANCELLED,2,102,204,102.0,38.0,64.0
+DELIVERED,2,3477,6954,3477.0,1459.0,2018.0
+REFUNDED,2,123,246,123.0,50.0,73.0

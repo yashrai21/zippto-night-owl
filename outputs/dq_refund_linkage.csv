@@ -1,0 +1,2 @@
+refund_rows_after_dedup,linked_to_delivered_order,orphan_refunds,refund_amount,refunds_exceeding_order_gmv,min_minutes_after_order,max_minutes_after_order
+10005,10005,0,3374553.4499999983,0.0,360,360

@@ -1,0 +1,10 @@
+issue,rows_affected_raw,evidence,fix
+Duplicate order rows,3702,Same order_id repeated (mostly the same order exported by both app (IST) and legacy_pos (UTC)),Keep one row per order_id; groups verified identical on every field after timestamp/city normalisation
+City spelling variants,102359,"13 raw spellings (Bombay, BLR, Bangalore, Gurgaon, Hyd, lower case, trailing spaces) for 4 cities","lower(trim()) + mapping table city_map -> Mumbai, Bengaluru, Gurugram, Hyderabad"
+Timestamps stamped in UTC,102224,legacy_pos rows are 'YYYY-MM-DDTHH:MM:SSZ' (UTC); app rows are naive IST,UTC + 05:30 -> IST (no DST in India); naive rows kept as IST; raw string preserved
+Test orders,917,"is_test = True, order_id prefix 'T', customer C_TEST_QA, GMV ₹1",Excluded from all analysis
+Refund rows (negative GMV),10128,"Separate rows '<order_id>-R' with negative GMV, timestamped 6h after the order","Deduplicated, then linked to the parent order as refund_amount; never counted as orders"
+Cancelled orders,8762,"Status CANCELLED, no delivered_minutes",Excluded from delivered-order metrics
+Missing delivered_minutes,18921,Null only for CANCELLED and REFUNDED rows (0 delivered rows),No imputation needed
+Missing promo_code,280899,Null = no promo used (discount = 0 for all of them),Kept as null
+Orphan foreign keys,0,customer/store/rider ids not found in dimensions,None found
