@@ -1,0 +1,16 @@
+# Render Blueprint: deploys the Streamlit dashboard as a web service.
+# Uses only the committed data/processed/*.parquet and outputs/*.csv (no raw data needed).
+services:
+  - type: web
+    name: zippto-night-owl
+    runtime: python
+    plan: free
+    buildCommand: pip install --upgrade pip && pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.4
+      # Optional: set ANTHROPIC_API_KEY in the Render dashboard (never commit it).
+      - key: ANTHROPIC_API_KEY
+        sync: false
